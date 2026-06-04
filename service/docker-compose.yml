@@ -1,0 +1,20 @@
+services:
+  opendataloader-pdf:
+    build: .
+    image: opendataloader-pdf-service:latest
+    container_name: opendataloader-pdf
+    restart: unless-stopped
+    ports:
+      # Host:Container. Drop the host port if you only call it from the n8n network.
+      - "5050:5050"
+    environment:
+      # Set ODL_API_KEY in a .env file next to this compose to require X-API-Key.
+      - ODL_API_KEY=${ODL_API_KEY:-}
+
+# If your n8n runs via its own docker-compose, put this service on the SAME network
+# so n8n can reach it at http://opendataloader-pdf:5050 . Example:
+#
+# networks:
+#   default:
+#     name: n8n_default
+#     external: true
